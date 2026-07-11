@@ -8,8 +8,8 @@ export default function Founder() {
         <Reveal className="lg:order-2">
           <div className="relative aspect-[4/5] max-w-md mx-auto rounded-lg overflow-hidden border border-white/10">
             <Image
-              src="/assets/founder.png"
-              alt="Don Williams, founder of Watchman Protection, in professional attire"
+              src="/assets/founder.jpg"
+              alt="Don Williams, Founder of Watchman Protection"
               fill
               className="object-cover"
               sizes="(min-width: 1024px) 40vw, 100vw"

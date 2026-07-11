@@ -1,28 +1,24 @@
 import Icon from "./Icon";
 import Reveal from "./Reveal";
 
-/*
- * PLACEHOLDER TESTIMONIALS — replace the quotes, names, and titles below
- * with real client testimonials before launch.
- */
 const testimonials = [
   {
     quote:
-      "[Placeholder] Watchman coordinated coverage for our properties in three different states and it felt like working with one local team. Seamless from day one.",
-    name: "Client Name",
-    title: "Property Management Executive",
+      "Watchman has held down our in-store security for years and we call them for all of our one-off security needs. Seamless from day one.",
+    name: "Sto",
+    title: "Warren Lotas",
   },
   {
     quote:
-      "[Placeholder] Their executive protection detail was professional, discreet, and always three steps ahead. I wouldn't travel without them.",
-    name: "Client Name",
-    title: "Entertainment Industry Client",
+      "Their executive protection detail is professional, discreet, and always three steps ahead. I wouldn't travel without them. We always use them for our production security and I have trusted them with my own executive protection for years.",
+    name: "Jojo Ryder",
+    title: "Executive Producer/Director",
   },
   {
     quote:
-      "[Placeholder] From the first consultation to the officers on site, everything was handled at a level we hadn't experienced with any other security company.",
-    name: "Client Name",
-    title: "Retail Operations Director",
+      "We have used Watchman Protection for our event security for years. From Los Angeles to San Francisco, they've been able to support us with professional and experienced security no matter the lead time, they have come through.",
+    name: "Lexi",
+    title: "Malbon Golf",
   },
 ];
 

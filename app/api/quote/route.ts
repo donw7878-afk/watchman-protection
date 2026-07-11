@@ -40,30 +40,9 @@ async function generateConfirmation(data: QuotePayload): Promise<string> {
   return text;
 }
 
-async function sendLeadEmail(data: QuotePayload): Promise<void> {
-  const accessKey = process.env.WEB3FORMS_KEY;
-  if (!accessKey) {
-    console.warn("WEB3FORMS_KEY is not set — lead email skipped.");
-    return;
-  }
-  const res = await fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
-      access_key: accessKey,
-      subject: `New Quote Request — ${data.service} (${data.location})`,
-      from_name: "Watchman Protection Website",
-      name: data.name,
-      phone: data.phone,
-      email: data.email,
-      city_state: data.location,
-      type_of_security: data.service,
-      message: data.message || "(none)",
-    }),
-  });
-  if (!res.ok) throw new Error(`Web3Forms responded ${res.status}`);
-}
-
+// Lead email delivery happens client-side in QuoteForm.tsx — Web3Forms' free
+// plan rejects server-originated submissions. This route only generates the
+// personalized AI confirmation.
 export async function POST(request: Request) {
   let data: QuotePayload;
   try {
@@ -76,21 +55,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
 
-  // Run AI confirmation and email delivery in parallel; neither failure
-  // should make the form appear broken to the visitor.
-  const [confirmation, emailResult] = await Promise.allSettled([
-    generateConfirmation(data),
-    sendLeadEmail(data),
-  ]);
-
-  if (emailResult.status === "rejected") {
-    console.error("Lead email delivery failed:", emailResult.reason);
+  try {
+    const message = await generateConfirmation(data);
+    return NextResponse.json({ message });
+  } catch (err) {
+    console.error("AI confirmation failed:", err);
+    return NextResponse.json({ message: FALLBACK_MESSAGE });
   }
-  if (confirmation.status === "rejected") {
-    console.error("AI confirmation failed:", confirmation.reason);
-  }
-
-  return NextResponse.json({
-    message: confirmation.status === "fulfilled" ? confirmation.value : FALLBACK_MESSAGE,
-  });
 }

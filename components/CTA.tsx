@@ -13,7 +13,8 @@ export default function CTA() {
           className="object-cover"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-ink/85" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60" />
       </div>
       <div className="relative mx-auto max-w-4xl px-4 py-20 text-center">
         <Reveal>

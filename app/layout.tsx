@@ -32,6 +32,10 @@ export const metadata: Metadata = {
     "Los Angeles security",
   ],
   alternates: { canonical: "/" },
+  icons: {
+    icon: "/assets/logo.png",
+    apple: "/assets/logo.png",
+  },
   openGraph: {
     type: "website",
     url: SITE.url,

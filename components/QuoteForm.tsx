@@ -15,7 +15,32 @@ export default function QuoteForm() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("submitting");
-    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const data = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<
+      string,
+      string
+    >;
+
+    // Web3Forms only accepts browser-side submissions on the free plan, so the
+    // lead email is sent directly from the client. The access key is public by
+    // design — it can only be used to send email TO the site owner.
+    const emailDelivery = process.env.NEXT_PUBLIC_WEB3FORMS_KEY
+      ? fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY,
+            subject: `New Quote Request — ${data.service} (${data.location})`,
+            from_name: "Watchman Protection Website",
+            name: data.name,
+            phone: data.phone,
+            email: data.email,
+            city_state: data.location,
+            type_of_security: data.service,
+            message: data.message || "(none)",
+          }),
+        }).catch((err) => console.error("Lead email delivery failed:", err))
+      : Promise.resolve();
+
     try {
       const res = await fetch("/api/quote", {
         method: "POST",
@@ -24,9 +49,11 @@ export default function QuoteForm() {
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Request failed");
+      await emailDelivery;
       setConfirmation(json.message);
       setStatus("success");
     } catch {
+      await emailDelivery;
       setStatus("error");
     }
   }
