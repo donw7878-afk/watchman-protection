@@ -1,11 +1,11 @@
 export const SITE = {
   name: "Watchman Protection",
   url: "https://watchmanprotection.com",
-  phone: "323-410-0220",
-  phoneIntl: "+1-323-410-0220",
+  phone: "747-242-4715",
+  phoneIntl: "+1-747-242-4715",
   email: "info@watchmanprotection.com",
   address: {
-    street: "9350 Wilshire Blvd. Suite 203",
+    street: "9350 Wilshire Blvd. Suite 203-E66",
     city: "Beverly Hills",
     state: "CA",
     zip: "90212",
@@ -125,6 +125,6 @@ export const FAQS = [
   },
   {
     q: "How quickly can you respond to an urgent security need?",
-    a: "We offer 24/7 response and can mobilize vetted security teams on short notice — often within hours for emergency situations. For urgent needs, call us directly at 323-410-0220 and a specialist will begin coordinating coverage immediately.",
+    a: "We offer 24/7 response and can mobilize vetted security teams on short notice — often within hours for emergency situations. For urgent needs, call us directly at 747-242-4715 and a specialist will begin coordinating coverage immediately.",
   },
 ];
