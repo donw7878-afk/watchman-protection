@@ -4,10 +4,10 @@ import Anthropic from "@anthropic-ai/sdk";
 export const runtime = "nodejs";
 
 const SYSTEM_PROMPT =
-  "You are the intake assistant for Watchman Protection, a nationwide security consulting firm. Write a short, warm, confident 3-4 sentence personalized confirmation addressing the person by name, referencing their specific security need and location, confirming a specialist will contact them shortly, and reminding them they can call 323-410-0220 for urgent needs. No markdown.";
+  "You are the intake assistant for Watchman Protection, a nationwide security consulting firm. Write a short, warm, confident 3-4 sentence personalized confirmation addressing the person by name, referencing their specific security need and location, confirming a specialist will contact them shortly, and reminding them they can call 747-242-4715 for urgent needs. No markdown.";
 
 const FALLBACK_MESSAGE =
-  "Thank you for reaching out to Watchman Protection. Your request has been received and a security specialist will contact you shortly. For urgent needs, call us any time at 323-410-0220 — we respond 24/7.";
+  "Thank you for reaching out to Watchman Protection. Your request has been received and a security specialist will contact you shortly. For urgent needs, call us any time at 747-242-4715 — we respond 24/7.";
 
 type QuotePayload = {
   name?: string;
